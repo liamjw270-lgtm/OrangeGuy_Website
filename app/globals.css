@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --orange: #F07D2B;
+  --dark: #2A2A2A;
+  --deep: #1A1A1A;
+  --gray-mid: #555555;
+  --gray-light: #888888;
+  --cream: #F0ECE3;
+  --card: #F7F4EF;
+  --rule: #E8E2D8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #1A1A1A;
+  color: #F0ECE3;
+  font-family: 'Inter', 'DejaVu Sans', system-ui, sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* custom cursor removed — using default system cursor */
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #1A1A1A; }
+::-webkit-scrollbar-thumb { background: #F07D2B; border-radius: 2px; }
+
+/* Orange glow */
+.orange-glow {
+  box-shadow: 0 0 35px rgba(240,125,43,0.45);
+}
+.orange-glow-sm {
+  box-shadow: 0 0 18px rgba(240,125,43,0.35);
+}
+
+/* Text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #F07D2B 0%, #FFB347 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section divider */
+.divider {
+  height: 1px;
+  background: #E8E2D8;
+  opacity: 0.18;
+}
+
+/* Card hover lift */
+.card-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* Particle animation */
+@keyframes particleFly {
+  0% { opacity: 1; transform: translate(0,0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+}
+
+.particle {
+  animation: particleFly 0.8s ease-out forwards;
+}
