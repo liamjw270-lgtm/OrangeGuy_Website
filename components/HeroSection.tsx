@@ -48,14 +48,14 @@ export default function HeroSection() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-brand-deep"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-brand-cream"
     >
       {/* Grid bg */}
       <motion.div className="absolute inset-0 pointer-events-none" style={{ x: bgX, y: bgY }}>
         <div
-          className="absolute inset-0 opacity-[0.035]"
+          className="absolute inset-0 opacity-[0.06]"
           style={{
-            backgroundImage: `linear-gradient(rgba(240,125,43,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(240,125,43,0.6) 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(rgba(240,125,43,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(240,125,43,0.8) 1px, transparent 1px)`,
             backgroundSize: '60px 60px',
           }}
         />
@@ -85,7 +85,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
-            className="font-display text-[clamp(56px,10vw,110px)] leading-none text-brand-cream mb-2"
+            className="font-display text-[clamp(52px,10vw,110px)] leading-none text-brand-dark mb-2"
           >
             THE{' '}
             <span className="text-gradient">AESTHETICS</span>
@@ -97,7 +97,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="font-display text-[clamp(20px,3.5vw,34px)] text-brand-gray-light tracking-[0.2em] mb-6"
+            className="font-display text-[clamp(20px,3.5vw,34px)] text-brand-gray-mid tracking-[0.2em] mb-6"
           >
             BY ORANGE GUY
           </motion.p>
@@ -106,7 +106,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.65 }}
-            className="text-brand-gray-light text-lg max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed"
+            className="text-brand-gray-mid text-lg max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed"
           >
             Two proven paths. One goal — a physique that turns heads.
             Bodyweight or barbell. Either way, we have the blueprint.
@@ -148,7 +148,7 @@ export default function HeroSection() {
             {[['5+', 'Years Training'], ['2', 'Programs'], ['∞', 'Transformations']].map(([n, l]) => (
               <div key={l} className="text-center lg:text-left">
                 <div className="font-display text-3xl text-brand-orange">{n}</div>
-                <div className="text-brand-gray-light text-xs tracking-wide uppercase">{l}</div>
+                <div className="text-brand-gray-mid text-xs tracking-wide uppercase">{l}</div>
               </div>
             ))}
           </motion.div>
@@ -184,7 +184,7 @@ export default function HeroSection() {
                 style={{ filter: 'drop-shadow(0 20px 60px rgba(240,125,43,0.4))' }}
               />
               {/* gradient fade at bottom for seamless blend */}
-              <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-brand-deep to-transparent pointer-events-none" />
+              <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-brand-cream to-transparent pointer-events-none" />
             </div>
           </motion.div>
 
@@ -192,7 +192,7 @@ export default function HeroSection() {
           <motion.div
             animate={{ y: [-6, 6, -6] }}
             transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-            className="absolute -right-8 top-1/4 bg-brand-dark border border-brand-orange/30 rounded-xl px-3 py-2 shadow-xl"
+            className="hidden lg:block absolute -right-8 top-1/4 bg-brand-dark border border-brand-orange/30 rounded-xl px-3 py-2 shadow-xl"
           >
             <div className="text-brand-orange font-display text-lg leading-none">CHOOSE</div>
             <div className="text-brand-cream text-xs">YOUR PATH</div>
@@ -201,7 +201,7 @@ export default function HeroSection() {
           <motion.div
             animate={{ y: [6, -6, 6] }}
             transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-            className="absolute -left-10 bottom-1/3 bg-brand-dark border border-brand-orange/30 rounded-xl px-3 py-2 shadow-xl"
+            className="hidden lg:block absolute -left-10 bottom-1/3 bg-brand-dark border border-brand-orange/30 rounded-xl px-3 py-2 shadow-xl"
           >
             <div className="text-brand-orange font-display text-lg leading-none">100%</div>
             <div className="text-brand-cream text-xs">Proven</div>
@@ -216,7 +216,7 @@ export default function HeroSection() {
         transition={{ delay: 1.5 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
-        <span className="text-brand-gray-light text-xs tracking-widest uppercase">Scroll</span>
+        <span className="text-brand-gray-mid text-xs tracking-widest uppercase">Scroll</span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}

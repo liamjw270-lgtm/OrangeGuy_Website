@@ -28,8 +28,8 @@ function ProductCard({ title, subtitle, tagline, features, href, imageSrc, image
       transition={{ duration: 0.65, delay }}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
-      className="relative flex-1 min-w-[300px] max-w-[520px] rounded-3xl overflow-hidden border border-white/8 bg-gradient-to-b from-[#242424] to-[#1a1a1a] cursor-pointer group"
-      style={{ boxShadow: hovered ? `0 0 60px ${accent}30` : '0 8px 40px rgba(0,0,0,0.4)' }}
+      className="relative flex-1 min-w-[300px] max-w-[520px] rounded-3xl overflow-hidden border border-brand-rule bg-brand-card cursor-pointer group"
+      style={{ boxShadow: hovered ? `0 0 40px ${accent}20` : '0 4px 20px rgba(0,0,0,0.06)' }}
     >
       {/* top accent bar */}
       <motion.div
@@ -70,20 +70,20 @@ function ProductCard({ title, subtitle, tagline, features, href, imageSrc, image
               style={{ filter: `drop-shadow(0 10px 30px ${accent}40)` }}
             />
             {/* bottom fade */}
-            <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-[#1a1a1a] to-transparent pointer-events-none" />
+            <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-brand-card to-transparent pointer-events-none" />
           </motion.div>
         </div>
 
         {/* Title */}
-        <h3 className="font-display text-[clamp(26px,3.5vw,38px)] text-brand-cream leading-none mb-2 text-center">
+        <h3 className="font-display text-[clamp(26px,3.5vw,38px)] text-brand-dark leading-none mb-2 text-center">
           {title}
         </h3>
-        <p className="text-brand-gray-light text-sm text-center mb-5 leading-relaxed">{tagline}</p>
+        <p className="text-brand-gray-mid text-sm text-center mb-5 leading-relaxed">{tagline}</p>
 
         {/* Features */}
         <ul className="space-y-2.5 mb-7 flex-1">
           {features.map((f) => (
-            <li key={f} className="flex items-start gap-3 text-sm text-brand-gray-light">
+            <li key={f} className="flex items-start gap-3 text-sm text-brand-gray-mid">
               <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center" style={{ background: `${accent}22` }}>
                 <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
                   <path d="M1 4L3.5 7L9 1" stroke={accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
@@ -116,7 +116,7 @@ function ProductCard({ title, subtitle, tagline, features, href, imageSrc, image
 
 export default function ProductSelector() {
   return (
-    <section id="products" className="py-24 bg-brand-deep relative overflow-hidden">
+    <section id="products" className="py-24 bg-brand-cream relative overflow-hidden">
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-brand-orange/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/4 rounded-full blur-[100px] pointer-events-none" />
 
@@ -128,10 +128,10 @@ export default function ProductSelector() {
           className="text-center mb-16"
         >
           <p className="text-brand-orange font-body text-xs tracking-[0.3em] uppercase mb-3">Two Paths. One Result.</p>
-          <h2 className="font-display text-[clamp(40px,7vw,72px)] text-brand-cream leading-none mb-4">
+          <h2 className="font-display text-[clamp(40px,7vw,72px)] text-brand-dark leading-none mb-4">
             CHOOSE YOUR WEAPON
           </h2>
-          <p className="text-brand-gray-light text-base max-w-lg mx-auto">
+          <p className="text-brand-gray-mid text-base max-w-lg mx-auto">
             Same aesthetic outcome. Different tools. Pick the path that fits your life.
           </p>
         </motion.div>

@@ -130,76 +130,8 @@ export default function Benefits() {
           </div>
         </div>
 
-        {/* Protein shaker interactive element */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-20 flex flex-col items-center gap-4"
-        >
-          <ProteinShakerButton />
-        </motion.div>
       </div>
     </section>
   )
 }
 
-function ProteinShakerButton() {
-  const [shaking, setShaking] = useState(false)
-  const [particles, setParticles] = useState<{ id: number; tx: string; ty: string }[]>([])
-
-  const shake = () => {
-    if (shaking) return
-    setShaking(true)
-    const ps = Array.from({ length: 12 }, (_, i) => ({
-      id: Date.now() + i,
-      tx: `${(Math.random() - 0.5) * 120}px`,
-      ty: `${-(Math.random() * 80 + 20)}px`,
-    }))
-    setParticles(ps)
-    setTimeout(() => { setShaking(false); setParticles([]) }, 900)
-  }
-
-  return (
-    <div className="flex flex-col items-center gap-3">
-      <p className="text-brand-gray-mid text-sm">Click the shaker. Go on.</p>
-      <div className="relative" onClick={shake} data-hover style={{ cursor: 'pointer' }}>
-        {/* particles */}
-        {particles.map((p) => (
-          <div
-            key={p.id}
-            className="absolute top-0 left-1/2 w-3 h-3 rounded-full bg-brand-orange particle"
-            style={{ '--tx': p.tx, '--ty': p.ty } as React.CSSProperties}
-          />
-        ))}
-
-        <motion.div
-          animate={shaking ? { rotate: [-12, 12, -10, 10, -8, 8, 0] } : {}}
-          transition={{ duration: 0.5 }}
-          className="bg-brand-dark rounded-2xl p-5 border-2 border-brand-orange/40 hover:border-brand-orange transition-colors"
-        >
-          <ShakerSVG />
-        </motion.div>
-      </div>
-      <p className="text-brand-gray-mid text-xs tracking-wide">Fuel = Consistency. Consistency = Results.</p>
-    </div>
-  )
-}
-
-function ShakerSVG() {
-  return (
-    <svg width="48" height="72" viewBox="0 0 48 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {/* cap */}
-      <rect x="14" y="0" width="20" height="8" rx="4" fill="#F07D2B" />
-      <rect x="16" y="7" width="16" height="4" rx="2" fill="#F07D2B" opacity="0.7" />
-      {/* body */}
-      <path d="M8 16 Q6 28 6 48 Q6 62 12 64 L36 64 Q42 62 42 48 Q42 28 40 16 Z" fill="#2A2A2A" stroke="#F07D2B" strokeWidth="1.5" />
-      {/* liquid level */}
-      <path d="M9 46 Q9 58 14 62 L34 62 Q39 58 39 46 Z" fill="#F07D2B" opacity="0.3" />
-      {/* OG label */}
-      <text x="24" y="38" textAnchor="middle" fill="#F07D2B" fontSize="7" fontFamily="sans-serif" fontWeight="bold">OG</text>
-      {/* neck */}
-      <rect x="13" y="12" width="22" height="6" rx="2" fill="#F07D2B" opacity="0.5" />
-    </svg>
-  )
-}

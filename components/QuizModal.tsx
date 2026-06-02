@@ -48,7 +48,7 @@ export default function QuizModal() {
     try {
       const seen = localStorage.getItem('og-quiz-seen')
       if (!seen) {
-        const t = setTimeout(() => setVisible(true), 1800)
+        const t = setTimeout(() => setVisible(true), 15000)
         return () => clearTimeout(t)
       }
     } catch {}

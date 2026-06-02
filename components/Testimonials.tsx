@@ -67,7 +67,7 @@ function Stars({ count }: { count: number }) {
 
 export default function Testimonials() {
   return (
-    <section className="py-24 bg-brand-deep relative overflow-hidden">
+    <section className="py-24 bg-brand-cream relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-px bg-gradient-to-r from-transparent via-brand-orange/30 to-transparent" />
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-px bg-gradient-to-r from-transparent via-brand-orange/30 to-transparent" />
@@ -81,11 +81,11 @@ export default function Testimonials() {
           className="text-center mb-14"
         >
           <p className="text-brand-orange font-body text-xs tracking-[0.3em] uppercase mb-3">Social Proof</p>
-          <h2 className="font-display text-[clamp(38px,6vw,68px)] text-brand-cream leading-none mb-4">
+          <h2 className="font-display text-[clamp(38px,6vw,68px)] text-brand-dark leading-none mb-4">
             REAL PEOPLE.<br />
             <span className="text-gradient">REAL RESULTS.</span>
           </h2>
-          <p className="text-brand-gray-light text-base max-w-md mx-auto">
+          <p className="text-brand-gray-mid text-base max-w-md mx-auto">
             These aren't paid actors. These are people who followed the blueprint.
           </p>
         </motion.div>
@@ -99,7 +99,7 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08, duration: 0.55 }}
-              className="bg-[#1f1f1f] rounded-2xl p-6 border border-white/6 hover:border-brand-orange/25 transition-all duration-300 group"
+              className="bg-brand-card rounded-2xl p-6 border border-brand-rule hover:border-brand-orange/40 transition-all duration-300 group"
               data-hover
             >
               <div className="flex items-start justify-between mb-4">
@@ -110,8 +110,8 @@ export default function Testimonials() {
                       {t.name[0]}
                     </div>
                     <div>
-                      <div className="text-brand-cream font-semibold text-sm">{t.name}</div>
-                      <div className="text-brand-gray-light text-xs">Age {t.age}</div>
+                      <div className="text-brand-dark font-semibold text-sm">{t.name}</div>
+                      <div className="text-brand-gray-mid text-xs">Age {t.age}</div>
                     </div>
                   </div>
                   <Stars count={t.stars} />
@@ -127,11 +127,11 @@ export default function Testimonials() {
                 </span>
               </div>
 
-              <p className="text-brand-gray-light text-sm leading-relaxed mb-4 group-hover:text-brand-cream transition-colors">
+              <p className="text-brand-gray-mid text-sm leading-relaxed mb-4 group-hover:text-brand-dark transition-colors">
                 "{t.quote}"
               </p>
 
-              <div className="flex items-center gap-2 pt-4 border-t border-white/5">
+              <div className="flex items-center gap-2 pt-4 border-t border-brand-rule">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M8 1l1.855 3.71L14 5.416l-3 2.916.708 4.126L8 10.354l-3.708 2.108L5 8.332 2 5.416l4.145-.706Z" fill="#F07D2B" opacity="0.7"/>
                 </svg>
@@ -150,7 +150,7 @@ export default function Testimonials() {
           className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <TikTokButton />
-          <div className="text-brand-gray-light text-sm text-center">
+          <div className="text-brand-gray-mid text-sm text-center">
             Follow <span className="text-brand-orange font-semibold">@gymbro_orangeguy</span> for daily content
           </div>
         </motion.div>
