@@ -97,32 +97,37 @@ export default function QuizModal() {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         className="fixed inset-0 z-[200] flex items-center justify-center p-4"
-        style={{ background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(10px)' }}
+        style={{ background: 'rgba(26,26,26,0.88)', backdropFilter: 'blur(12px)' }}
         onClick={(e) => { if (e.target === e.currentTarget) dismiss() }}
       >
         <motion.div
           key="quiz-card"
-          initial={{ opacity: 0, y: 50, scale: 0.93 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          initial={{ opacity: 0, y: 60, scale: 0.9, rotate: -2 }}
+          animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
           exit={{ opacity: 0, y: 30, scale: 0.96 }}
-          transition={{ type: 'spring', damping: 26, stiffness: 280 }}
-          className="relative w-full max-w-[440px] rounded-3xl overflow-hidden"
-          style={{
-            background: 'linear-gradient(160deg, #1f1f1f 0%, #161616 100%)',
-            border: '1px solid rgba(255,255,255,0.08)',
-            boxShadow: '0 0 80px rgba(240,125,43,0.25), 0 40px 80px rgba(0,0,0,0.6)',
-          }}
+          transition={{ type: 'spring', damping: 24, stiffness: 260 }}
+          className="relative w-full max-w-[440px] rounded-3xl overflow-hidden bg-brand-cream border-2 border-brand-dark"
+          style={{ boxShadow: '0 0 90px rgba(240,125,43,0.35), 0 40px 80px rgba(0,0,0,0.5)' }}
         >
-          {/* Orange top bar */}
-          <div className="h-1 bg-gradient-to-r from-transparent via-brand-orange to-transparent" />
+          {/* animated progress bar across the top */}
+          <div className="h-1.5 bg-brand-rule">
+            <motion.div
+              className="h-full bg-brand-orange"
+              animate={{
+                width: result ? '100%' : started ? `${(step / questions.length) * 100}%` : '4%',
+              }}
+              transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+            />
+          </div>
 
           {/* Close */}
           <button
             onClick={dismiss}
-            className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/6 flex items-center justify-center hover:bg-white/12 transition-colors z-10"
+            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-brand-dark flex items-center justify-center hover:bg-brand-orange transition-colors z-10"
+            aria-label="Close quiz"
           >
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M1 1L11 11M11 1L1 11" stroke="#666" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M1 1L11 11M11 1L1 11" stroke="#F0ECE3" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </button>
 
@@ -154,25 +159,26 @@ export default function QuizModal() {
                     </motion.div>
                   </div>
 
-                  <h2 className="font-display text-[34px] text-brand-cream leading-none mb-3">
-                    NOT SURE WHAT<br />
+                  <h2 className="font-display text-[38px] text-brand-dark leading-[0.9] mb-3">
+                    NOT SURE WHAT
+                    <br />
                     <span className="text-gradient">PLAN IS FOR YOU?</span>
                   </h2>
-                  <p className="text-brand-gray-light text-sm mb-7 leading-relaxed">
+                  <p className="text-brand-gray-mid text-sm mb-7 leading-relaxed">
                     Answer 4 quick questions and Orange Guy will point you to the right program.
                   </p>
 
                   <motion.button
-                    whileHover={{ scale: 1.05, boxShadow: '0 0 35px rgba(240,125,43,0.55)' }}
-                    whileTap={{ scale: 0.97 }}
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.96 }}
                     onClick={() => setStarted(true)}
-                    className="w-full bg-brand-orange text-white font-display text-[22px] py-4 rounded-xl tracking-widest mb-3"
+                    className="btn-shine w-full bg-brand-orange text-white font-display text-[24px] py-4 rounded-xl tracking-widest mb-3 orange-glow-sm"
                   >
                     TAKE THE QUIZ →
                   </motion.button>
                   <button
                     onClick={dismiss}
-                    className="text-brand-gray-light text-xs hover:text-brand-cream transition-colors"
+                    className="text-brand-gray-mid text-xs hover:text-brand-dark transition-colors"
                   >
                     Skip — I know what I want
                   </button>
@@ -188,25 +194,16 @@ export default function QuizModal() {
                   exit={{ opacity: 0, x: -30 }}
                   transition={{ duration: 0.25 }}
                 >
-                  {/* Progress dots */}
-                  <div className="flex gap-2 mb-6">
-                    {questions.map((_, i) => (
-                      <motion.div
-                        key={i}
-                        animate={{
-                          width: i === step ? 24 : 8,
-                          background: i <= step ? '#F07D2B' : 'rgba(255,255,255,0.12)',
-                        }}
-                        transition={{ duration: 0.3 }}
-                        className="h-2 rounded-full"
-                      />
-                    ))}
+                  <div className="flex items-center justify-between mb-5 mt-1">
+                    <p className="text-brand-gray-mid text-[10px] uppercase tracking-[0.25em]">
+                      Question {step + 1} of {questions.length}
+                    </p>
+                    <span className="font-display text-stroke-orange text-3xl leading-none select-none" aria-hidden>
+                      0{step + 1}
+                    </span>
                   </div>
 
-                  <p className="text-brand-gray-light text-[10px] uppercase tracking-[0.25em] mb-2">
-                    Question {step + 1} of {questions.length}
-                  </p>
-                  <h3 className="font-display text-[26px] text-brand-cream mb-6 leading-tight">
+                  <h3 className="font-display text-[30px] text-brand-dark mb-6 leading-[0.95]">
                     {questions[step].q}
                   </h3>
 
@@ -214,21 +211,21 @@ export default function QuizModal() {
                     {questions[step].options.map((opt) => (
                       <motion.button
                         key={opt.value}
-                        whileHover={{ scale: 1.02 }}
+                        whileHover={{ scale: 1.02, x: 4 }}
                         whileTap={{ scale: 0.98 }}
                         onClick={() => answer(opt.value as 'bodyweight' | 'gym')}
                         className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 text-left transition-all duration-200 ${
                           selected === opt.value
                             ? 'border-brand-orange bg-brand-orange/15'
                             : selected
-                            ? 'border-white/6 bg-white/3 opacity-50'
-                            : 'border-white/10 bg-white/4 hover:border-brand-orange/50 hover:bg-white/7'
+                            ? 'border-brand-rule bg-white/40 opacity-50'
+                            : 'border-brand-dark bg-white hover:border-brand-orange'
                         }`}
                       >
                         <span className="text-2xl flex-shrink-0">{opt.icon}</span>
                         <div className="flex-1 min-w-0">
-                          <div className="text-brand-cream font-semibold text-sm">{opt.label}</div>
-                          <div className="text-brand-gray-light text-xs leading-snug">{opt.sub}</div>
+                          <div className="text-brand-dark font-bold text-sm">{opt.label}</div>
+                          <div className="text-brand-gray-mid text-xs leading-snug">{opt.sub}</div>
                         </div>
                         <motion.div
                           animate={{ scale: selected === opt.value ? 1 : 0, opacity: selected === opt.value ? 1 : 0 }}
@@ -244,7 +241,7 @@ export default function QuizModal() {
 
                   <button
                     onClick={dismiss}
-                    className="mt-5 w-full text-brand-gray-light text-xs hover:text-brand-cream transition-colors text-center"
+                    className="mt-5 w-full text-brand-gray-mid text-xs hover:text-brand-dark transition-colors text-center"
                   >
                     Skip quiz
                   </button>
@@ -255,19 +252,18 @@ export default function QuizModal() {
               {result && (
                 <motion.div
                   key="result"
-                  initial={{ opacity: 0, scale: 0.88 }}
+                  initial={{ opacity: 0, scale: 0.85 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ type: 'spring', damping: 22, stiffness: 260 }}
+                  transition={{ type: 'spring', damping: 18, stiffness: 240 }}
                   className="text-center"
                 >
-                  {/* Confetti-like top celebration */}
                   <div className="flex justify-center gap-1 mb-4 text-lg">
                     {['🎯', '🔥', '💪'].map((e, i) => (
                       <motion.span
                         key={i}
-                        initial={{ y: -20, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ delay: i * 0.1 }}
+                        initial={{ y: -24, opacity: 0, rotate: -20 }}
+                        animate={{ y: 0, opacity: 1, rotate: 0 }}
+                        transition={{ delay: i * 0.1, type: 'spring', stiffness: 300 }}
                       >
                         {e}
                       </motion.span>
@@ -290,14 +286,14 @@ export default function QuizModal() {
                     </motion.div>
                   </div>
 
-                  <div className="inline-block bg-brand-orange/15 text-brand-orange text-[10px] font-bold tracking-[0.25em] uppercase px-3 py-1 rounded-full border border-brand-orange/30 mb-3">
+                  <div className="inline-block bg-brand-orange/15 text-brand-orange text-[10px] font-bold tracking-[0.25em] uppercase px-3 py-1 rounded-full border border-brand-orange/40 mb-3">
                     Orange Guy recommends
                   </div>
 
-                  <h2 className="font-display text-[32px] text-brand-cream leading-none mb-3">
+                  <h2 className="font-display text-[36px] text-brand-dark leading-none mb-3">
                     {result === 'gym' ? 'GYM DOMINATION' : 'BODYWEIGHT MASTERY'}
                   </h2>
-                  <p className="text-brand-gray-light text-sm mb-6 leading-relaxed">
+                  <p className="text-brand-gray-mid text-sm mb-6 leading-relaxed">
                     {result === 'gym'
                       ? "You're built for the gym. Maximum size, strength and symmetry — this is your path."
                       : 'A lean, athletic aesthetic physique with zero equipment. Anywhere, any time.'}
@@ -305,16 +301,16 @@ export default function QuizModal() {
 
                   <Link href={result === 'gym' ? '/gym-domination' : '/bodyweight-mastery'} onClick={dismiss}>
                     <motion.div
-                      whileHover={{ scale: 1.05, boxShadow: '0 0 35px rgba(240,125,43,0.55)' }}
-                      whileTap={{ scale: 0.97 }}
-                      className="block w-full bg-brand-orange text-white font-display text-[22px] py-4 rounded-xl tracking-widest mb-3 cursor-pointer"
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.96 }}
+                      className="btn-shine block w-full bg-brand-orange text-white font-display text-[24px] py-4 rounded-xl tracking-widest mb-3 cursor-pointer orange-glow-sm"
                     >
                       START MY PATH →
                     </motion.div>
                   </Link>
                   <button
                     onClick={dismiss}
-                    className="text-brand-gray-light text-xs hover:text-brand-cream transition-colors"
+                    className="text-brand-gray-mid text-xs hover:text-brand-dark transition-colors"
                   >
                     View all programs instead
                   </button>

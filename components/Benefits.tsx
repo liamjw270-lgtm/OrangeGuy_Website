@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 
@@ -38,35 +37,37 @@ const benefits = [
 ]
 
 export default function Benefits() {
-  const [active, setActive] = useState<number | null>(null)
-
   return (
-    <section className="py-24 bg-brand-cream relative overflow-hidden">
-      {/* subtle grain */}
-      <div className="absolute inset-0 opacity-[0.025] pointer-events-none"
-        style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")', backgroundSize: '200px' }} />
+    <section className="py-20 sm:py-24 bg-brand-dark relative overflow-hidden">
+      {/* grain + glow */}
+      <div className="absolute inset-0 grain opacity-[0.05] pointer-events-none" />
+      <div className="blob absolute -top-32 right-0 w-[450px] h-[450px] bg-brand-orange/10 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row gap-16 items-start">
-          {/* Left — heading + OG */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
+
+          {/* Left — sticky heading + OG */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="lg:w-[380px] flex-shrink-0 lg:sticky lg:top-24"
+            className="lg:w-[400px] flex-shrink-0 lg:sticky lg:top-16"
           >
             <p className="text-brand-orange font-body text-xs tracking-[0.3em] uppercase mb-3">Why It Works</p>
-            <h2 className="font-display text-[clamp(38px,5vw,60px)] text-brand-dark leading-none mb-6">
-              EVERYTHING<br />YOU NEED.<br />
-              <span className="text-brand-orange">NOTHING YOU DON'T.</span>
+            <h2 className="font-display text-[clamp(44px,9vw,72px)] text-brand-cream leading-[0.9] mb-6">
+              EVERYTHING
+              <br />YOU NEED.
+              <br />
+              <span className="text-gradient">NOTHING</span>
+              <br />
+              <span className="text-gradient">YOU DON'T.</span>
             </h2>
-            <p className="text-brand-gray-mid text-base leading-relaxed mb-8">
+            <p className="text-brand-gray-light text-base leading-relaxed mb-8 max-w-sm">
               Orange Guy cut through the noise so you don't have to.
               6 reasons this blueprint actually delivers.
             </p>
 
-            {/* Orange Guy pointing */}
-            <div className="flex justify-center lg:justify-start">
+            <div className="hidden lg:flex justify-start">
               <motion.div
                 animate={{ x: [0, 10, 0] }}
                 transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
@@ -77,61 +78,55 @@ export default function Benefits() {
                   alt="Orange Guy pointing at benefits"
                   width={320}
                   height={220}
-                  className="drop-shadow-2xl"
-                  style={{ filter: 'drop-shadow(0 8px 30px rgba(240,125,43,0.35))' }}
+                  style={{ filter: 'drop-shadow(0 8px 30px rgba(240,125,43,0.4))' }}
                 />
-                {/* bottom fade to blend with cream bg */}
-                <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-brand-cream to-transparent pointer-events-none" />
+                <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-brand-dark to-transparent pointer-events-none" />
               </motion.div>
             </div>
           </motion.div>
 
-          {/* Right — benefits grid */}
-          <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {/* Right — sticky stacking card deck */}
+          <div className="flex-1 w-full">
             {benefits.map((b, i) => (
-              <motion.div
+              <div
                 key={b.title}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.5 }}
-                onHoverStart={() => setActive(i)}
-                onHoverEnd={() => setActive(null)}
-                className="group relative bg-brand-card rounded-2xl p-6 border border-brand-rule cursor-pointer transition-all duration-300 hover:border-brand-orange/40 hover:shadow-xl hover:shadow-orange-900/10"
-                data-hover
+                className="sticky"
+                style={{ top: `${72 + i * 14}px`, zIndex: i + 1, paddingBottom: '18px' }}
               >
-                {/* Hover fill */}
                 <motion.div
-                  animate={{ opacity: active === i ? 1 : 0 }}
-                  className="absolute inset-0 rounded-2xl bg-gradient-to-br from-brand-orange/5 to-transparent pointer-events-none"
-                />
+                  initial={{ opacity: 0, y: 50, rotate: i % 2 === 0 ? 1.5 : -1.5 }}
+                  whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.55, type: 'spring', stiffness: 80 }}
+                  className="relative bg-brand-cream rounded-3xl p-6 sm:p-8 border-2 border-brand-dark shadow-[0_-10px_40px_rgba(0,0,0,0.35)]"
+                >
+                  {/* big index */}
+                  <span className="absolute top-4 right-5 font-display text-stroke-orange text-5xl sm:text-6xl opacity-50 leading-none select-none" aria-hidden>
+                    0{i + 1}
+                  </span>
 
-                <div className="relative z-10">
-                  <motion.div
-                    animate={active === i ? { scale: 1.2, rotate: [0, -10, 10, 0] } : { scale: 1 }}
-                    transition={{ duration: 0.4 }}
-                    className="text-3xl mb-4 inline-block"
-                  >
-                    {b.icon}
-                  </motion.div>
-                  <h3 className="font-body font-bold text-brand-dark text-lg mb-2 group-hover:text-brand-orange transition-colors">
-                    {b.title}
-                  </h3>
-                  <p className="text-brand-gray-mid text-sm leading-relaxed">{b.desc}</p>
-                </div>
-
-                {/* Corner accent */}
-                <motion.div
-                  animate={{ opacity: active === i ? 1 : 0, scale: active === i ? 1 : 0.5 }}
-                  className="absolute top-4 right-4 w-2 h-2 rounded-full bg-brand-orange"
-                />
-              </motion.div>
+                  <div className="flex items-start gap-4 sm:gap-5">
+                    <motion.div
+                      whileInView={{ rotate: [0, -12, 12, 0] }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.3, duration: 0.5 }}
+                      className="text-4xl sm:text-5xl flex-shrink-0 mt-1"
+                    >
+                      {b.icon}
+                    </motion.div>
+                    <div>
+                      <h3 className="font-display text-2xl sm:text-3xl text-brand-dark tracking-wide mb-2">
+                        {b.title}
+                      </h3>
+                      <p className="text-brand-gray-mid text-sm sm:text-base leading-relaxed max-w-lg">{b.desc}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
             ))}
           </div>
         </div>
-
       </div>
     </section>
   )
 }
-

@@ -3,7 +3,6 @@
 import { motion } from 'framer-motion'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import OrangeGuyCharacter from '@/components/OrangeGuyCharacter'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -19,14 +18,14 @@ const comparisonRows = [
 ]
 
 const forWho = [
-  { icon: '✅', label: 'Beginners with zero experience' },
-  { icon: '✅', label: 'Intermediates who have plateaued' },
-  { icon: '✅', label: 'Anyone training without results' },
-  { icon: '✅', label: 'People who want a plan, not guesswork' },
-  { icon: '✅', label: 'Gym goers (Gym Domination)' },
-  { icon: '✅', label: 'Home/travel trainers (Bodyweight Mastery)' },
-  { icon: '❌', label: 'People who want overnight miracles' },
-  { icon: '❌', label: 'Advanced competitive bodybuilders' },
+  { icon: '✅', label: 'Beginners with zero experience', yes: true },
+  { icon: '✅', label: 'Intermediates who have plateaued', yes: true },
+  { icon: '✅', label: 'Anyone training without results', yes: true },
+  { icon: '✅', label: 'People who want a plan, not guesswork', yes: true },
+  { icon: '✅', label: 'Gym goers (Gym Domination)', yes: true },
+  { icon: '✅', label: 'Home/travel trainers (Bodyweight Mastery)', yes: true },
+  { icon: '❌', label: 'People who want overnight miracles', yes: false },
+  { icon: '❌', label: 'Advanced competitive bodybuilders', yes: false },
 ]
 
 const objections = [
@@ -48,52 +47,75 @@ const objections = [
   },
 ]
 
+const TICKER = ['THE HONEST BREAKDOWN', 'NO HYPE', 'NO BS', 'JUST FACTS']
+
 function Check({ value }: { value: boolean | string }) {
-  if (value === true) return <span className="text-green-400 text-lg">✓</span>
-  if (value === 'partial') return <span className="text-yellow-400 text-lg">~</span>
-  return <span className="text-red-400/70 text-lg">✗</span>
+  if (value === true) return <span className="text-green-600 text-xl font-bold">✓</span>
+  if (value === 'partial') return <span className="text-yellow-600 text-xl font-bold">~</span>
+  return <span className="text-red-500/80 text-xl font-bold">✗</span>
 }
 
 export default function WhyBuy() {
   return (
-    <main className="bg-brand-deep min-h-screen">
+    <main className="bg-brand-cream min-h-screen">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-20 px-5 sm:px-8 text-center relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-orange/6 blur-[120px] rounded-full" />
-        </div>
-        <div className="max-w-4xl mx-auto relative z-10">
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
+      {/* ── Hero ── */}
+      <section className="relative pt-14 sm:pt-20 pb-0 text-center overflow-hidden bg-brand-cream">
+        <div className="blob absolute -top-16 right-1/4 w-[420px] h-[420px] bg-brand-orange/10 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute inset-0 grain opacity-[0.04] pointer-events-none" />
+
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 relative z-10 pb-10">
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-brand-orange text-xs tracking-[0.3em] uppercase mb-4"
+            className="inline-flex items-center gap-2 bg-brand-dark text-brand-cream text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase px-4 py-2 rounded-full mb-6"
           >
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" />
             The Case for the Blueprint
-          </motion.p>
+          </motion.span>
+
           <motion.h1
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="font-display text-[clamp(48px,8vw,90px)] text-brand-cream leading-none mb-6"
+            className="font-display leading-[0.85] text-brand-dark mb-6"
+            style={{ fontSize: 'clamp(56px, 12vw, 110px)' }}
           >
-            WHY THIS<br />
+            WHY THIS
+            <br />
             <span className="text-gradient">ACTUALLY WORKS</span>
           </motion.h1>
+
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-brand-gray-light text-lg leading-relaxed max-w-xl mx-auto"
+            transition={{ delay: 0.25 }}
+            className="text-brand-gray-mid text-base sm:text-lg leading-relaxed max-w-xl mx-auto"
           >
             Not another "just trust me bro" program. Here's the honest breakdown
             of what makes this different — and who it's actually for.
           </motion.p>
         </div>
+
+        {/* marquee divider */}
+        <div className="bg-brand-dark py-3 rotate-1 scale-[1.02]">
+          <div className="marquee-track marquee-track-fast">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex items-center flex-shrink-0" aria-hidden={copy === 1}>
+                {TICKER.concat(TICKER).map((item, i) => (
+                  <span key={`${copy}-${i}`} className="flex items-center">
+                    <span className={`font-display text-lg sm:text-xl tracking-[0.2em] px-5 ${i % 2 === 0 ? 'text-brand-cream' : 'text-brand-orange'}`}>{item}</span>
+                    <span className="text-brand-orange">✦</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* ── WHAT MAKES IT DIFFERENT ── */}
+      {/* ── What most programs don't give you ── */}
       <section className="py-20 px-5 sm:px-8 bg-brand-cream">
         <div className="max-w-5xl mx-auto">
           <motion.div
@@ -103,9 +125,10 @@ export default function WhyBuy() {
             className="text-center mb-14"
           >
             <p className="text-brand-orange text-xs tracking-[0.3em] uppercase mb-3">What Sets It Apart</p>
-            <h2 className="font-display text-[clamp(34px,5vw,58px)] text-brand-dark leading-none mb-4">
-              WHAT MOST PROGRAMS<br />
-              <span className="text-brand-orange">DON'T GIVE YOU</span>
+            <h2 className="font-display text-[clamp(40px,8vw,68px)] text-brand-dark leading-[0.9] mb-4">
+              WHAT MOST PROGRAMS
+              <br />
+              <span className="text-stroke">DON'T GIVE YOU</span>
             </h2>
             <p className="text-brand-gray-mid text-base max-w-xl mx-auto">
               Generic plans give you exercises. The Aesthetics Blueprint gives you a complete
@@ -113,23 +136,21 @@ export default function WhyBuy() {
             </p>
           </motion.div>
 
-          {/* Three big differentiators */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-14">
-            {/* 1 — Tracking table */}
+            {/* 01 — Tracking table */}
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0 }}
-              className="bg-brand-dark rounded-2xl p-8 border border-white/6 relative overflow-hidden group hover:border-brand-orange/30 transition-all"
+              initial={{ opacity: 0, y: 40, rotate: -1.5 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ type: 'spring', stiffness: 80 }}
+              className="bg-brand-dark rounded-3xl p-7 sm:p-8 border-2 border-brand-dark relative overflow-hidden card-lift"
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-brand-orange/60 group-hover:bg-brand-orange transition-colors" />
-              <div className="text-brand-orange font-display text-5xl mb-4">01</div>
-              <h3 className="font-body font-bold text-brand-cream text-xl mb-3">Built-In Progress Tracking Table</h3>
+              <span className="absolute top-4 right-5 font-display text-stroke-orange text-6xl opacity-40 leading-none select-none" aria-hidden>01</span>
+              <h3 className="font-display text-brand-cream text-2xl sm:text-3xl tracking-wide mb-3 pr-12">Built-In Progress Tracking Table</h3>
               <p className="text-brand-gray-light text-sm leading-relaxed mb-4">
                 Every workout comes with a structured table you fill in. Log your sets, reps, and weight each session. The program shows you exactly when to add weight or reps — no guessing, no apps, no spreadsheet hunting.
               </p>
-              <div className="bg-brand-deep rounded-xl p-4 font-mono text-xs text-brand-gray-light border border-white/5">
+              <div className="bg-brand-deep rounded-xl p-4 font-mono text-xs text-brand-gray-light border border-white/10">
                 <div className="text-brand-orange mb-2 font-bold">Session 1 — Push A</div>
                 <div className="grid grid-cols-4 gap-1 text-center text-[10px] mb-1 text-brand-gray-mid uppercase tracking-widest">
                   <span>Exercise</span><span>Set 1</span><span>Set 2</span><span>Set 3</span>
@@ -144,17 +165,16 @@ export default function WhyBuy() {
               </div>
             </motion.div>
 
-            {/* 2 — 3 splits */}
+            {/* 02 — 3 splits */}
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="bg-brand-dark rounded-2xl p-8 border border-white/6 relative overflow-hidden group hover:border-brand-orange/30 transition-all"
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: 0.1, type: 'spring', stiffness: 80 }}
+              className="bg-brand-dark rounded-3xl p-7 sm:p-8 border-2 border-brand-dark relative overflow-hidden card-lift"
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-brand-orange/60 group-hover:bg-brand-orange transition-colors" />
-              <div className="text-brand-orange font-display text-5xl mb-4">02</div>
-              <h3 className="font-body font-bold text-brand-cream text-xl mb-3">3 Complete Training Splits Included</h3>
+              <span className="absolute top-4 right-5 font-display text-stroke-orange text-6xl opacity-40 leading-none select-none" aria-hidden>02</span>
+              <h3 className="font-display text-brand-cream text-2xl sm:text-3xl tracking-wide mb-3 pr-12">3 Complete Training Splits Included</h3>
               <p className="text-brand-gray-light text-sm leading-relaxed mb-5">
                 Most programs give you one rigid plan. The Blueprint includes three fully programmed splits so you always have the right option no matter your schedule or goal.
               </p>
@@ -165,7 +185,7 @@ export default function WhyBuy() {
                   { name: 'Full Body', days: '3-Day', desc: 'Hit everything, three times per week. Surprisingly effective and time-efficient.' },
                 ].map((s) => (
                   <div key={s.name} className="flex gap-3">
-                    <div className="flex-shrink-0 w-16 h-8 bg-brand-orange/15 border border-brand-orange/30 rounded-lg flex items-center justify-center">
+                    <div className="flex-shrink-0 w-16 h-8 bg-brand-orange/15 border border-brand-orange/40 rounded-lg flex items-center justify-center">
                       <span className="text-brand-orange text-[10px] font-bold">{s.days}</span>
                     </div>
                     <div>
@@ -177,17 +197,16 @@ export default function WhyBuy() {
               </div>
             </motion.div>
 
-            {/* 3 — 2-7 day flexibility */}
+            {/* 03 — flexibility */}
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="bg-brand-dark rounded-2xl p-8 border border-white/6 relative overflow-hidden group hover:border-brand-orange/30 transition-all"
+              initial={{ opacity: 0, y: 40, rotate: 1.5 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: 0.2, type: 'spring', stiffness: 80 }}
+              className="bg-brand-dark rounded-3xl p-7 sm:p-8 border-2 border-brand-dark relative overflow-hidden card-lift"
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-brand-orange/60 group-hover:bg-brand-orange transition-colors" />
-              <div className="text-brand-orange font-display text-5xl mb-4">03</div>
-              <h3 className="font-body font-bold text-brand-cream text-xl mb-3">Customizable: 2 to 7 Days Per Week</h3>
+              <span className="absolute top-4 right-5 font-display text-stroke-orange text-6xl opacity-40 leading-none select-none" aria-hidden>03</span>
+              <h3 className="font-display text-brand-cream text-2xl sm:text-3xl tracking-wide mb-3 pr-12">Customizable: 2 to 7 Days Per Week</h3>
               <p className="text-brand-gray-light text-sm leading-relaxed mb-5">
                 Your schedule shouldn't stop your progress. The Blueprint adapts — pick the split that matches your life right now. No excuses, no falling off.
               </p>
@@ -198,7 +217,7 @@ export default function WhyBuy() {
                   ['5–6 days', 'PPL', 'Maximum gains, full commitment'],
                   ['7 days', 'PPL + active recovery', 'For the obsessed'],
                 ].map(([days, split, note]) => (
-                  <div key={days as string} className="flex items-start gap-3 py-1.5 border-b border-white/5 last:border-0">
+                  <div key={days as string} className="flex items-start gap-3 py-1.5 border-b border-white/10 last:border-0">
                     <span className="text-brand-orange font-bold text-xs w-14 flex-shrink-0 mt-0.5">{days}</span>
                     <div>
                       <span className="text-brand-cream text-xs font-semibold">{split}</span>
@@ -210,43 +229,57 @@ export default function WhyBuy() {
             </motion.div>
           </div>
 
-          {/* Summary punch line */}
+          {/* punch line */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-brand-orange/10 border border-brand-orange/30 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-5"
+            className="bg-brand-orange rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5 border-2 border-brand-dark"
           >
-            <div className="text-4xl flex-shrink-0">📋</div>
+            <div className="text-5xl flex-shrink-0">📋</div>
             <div>
-              <div className="font-bold text-brand-dark text-base mb-1">Generic plans: here are your exercises. Good luck.</div>
-              <div className="text-brand-gray-mid text-sm leading-relaxed">
-                The Aesthetics Blueprint: here are three complete splits, a tracking table for every session, a progression system built in, and a schedule that works whether you have 2 days or 7. That's the difference.
+              <div className="font-display text-white text-xl sm:text-2xl tracking-wide mb-1">GENERIC PLANS: "HERE ARE YOUR EXERCISES. GOOD LUCK."</div>
+              <div className="text-white/90 text-sm leading-relaxed">
+                The Aesthetics Blueprint: three complete splits, a tracking table for every session, a progression system built in, and a schedule that works whether you have 2 days or 7. That's the difference.
               </div>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Why it works */}
-      <section className="py-20 px-5 sm:px-8 bg-brand-dark">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-col lg:flex-row gap-14 items-center"
-          >
-            <div className="flex-shrink-0 relative w-[200px] h-[300px]">
-              <Image src="/images/og-logo.png" alt="Orange Guy" fill className="object-contain" style={{ filter: 'drop-shadow(0 8px 25px rgba(240,125,43,0.3))' }} />
-            </div>
+      {/* ── The Science ── */}
+      <section className="py-20 px-5 sm:px-8 bg-brand-dark relative overflow-hidden">
+        <div className="absolute inset-0 grain opacity-[0.05] pointer-events-none" />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="flex flex-col lg:flex-row gap-14 items-center">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="flex-shrink-0 relative"
+            >
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+                className="relative w-[200px] h-[300px]"
+              >
+                <Image src="/images/og-logo.png" alt="Orange Guy" fill className="object-contain" style={{ filter: 'drop-shadow(0 8px 25px rgba(240,125,43,0.4))' }} />
+              </motion.div>
+            </motion.div>
             <div className="flex-1">
-              <p className="text-brand-orange text-xs tracking-[0.3em] uppercase mb-3">The Science</p>
-              <h2 className="font-display text-[clamp(34px,5vw,54px)] text-brand-cream leading-none mb-6">
-                RESULTS ARE PREDICTABLE<br />
-                WHEN YOU HAVE A SYSTEM
-              </h2>
-              <div className="space-y-4">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+              >
+                <p className="text-brand-orange text-xs tracking-[0.3em] uppercase mb-3">The Science</p>
+                <h2 className="font-display text-[clamp(38px,7vw,60px)] text-brand-cream leading-[0.9] mb-8">
+                  RESULTS ARE PREDICTABLE
+                  <br />
+                  <span className="text-gradient">WHEN YOU HAVE A SYSTEM</span>
+                </h2>
+              </motion.div>
+              <div className="space-y-5">
                 {[
                   ['Progressive Overload', 'The single most important driver of muscle growth. Our programs build it in automatically — you never have to think about what weight to use.'],
                   ['Volume Management', 'Too little = no growth. Too much = no recovery. We\'ve dialled in the exact volume sweet spot per muscle group.'],
@@ -255,101 +288,27 @@ export default function WhyBuy() {
                 ].map(([title, desc], i) => (
                   <motion.div
                     key={title as string}
-                    initial={{ opacity: 0, x: 20 }}
+                    initial={{ opacity: 0, x: 30 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
+                    transition={{ delay: i * 0.1, type: 'spring', stiffness: 90 }}
                     className="flex gap-4"
                   >
-                    <div className="w-6 h-6 rounded-full bg-brand-orange/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <span className="text-brand-orange text-sm font-bold">{i + 1}</span>
-                    </div>
+                    <span className="font-display text-stroke-orange text-4xl leading-none flex-shrink-0 w-12" aria-hidden>0{i + 1}</span>
                     <div>
-                      <div className="text-brand-cream font-semibold text-sm mb-1">{title as string}</div>
+                      <div className="text-brand-cream font-bold text-base mb-1">{title as string}</div>
                       <div className="text-brand-gray-light text-sm leading-relaxed">{desc as string}</div>
                     </div>
                   </motion.div>
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Comparison table */}
-      <section className="py-20 px-5 sm:px-8 bg-brand-deep">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-8"
-          >
-            <p className="text-brand-orange text-xs tracking-[0.3em] uppercase mb-3">The Honest Comparison</p>
-            <h2 className="font-display text-[clamp(34px,5vw,54px)] text-brand-cream leading-none">
-              BLUEPRINT vs GENERIC PLAN
-            </h2>
-          </motion.div>
-
-          {/* Pushing image above table — two OGs facing off */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="flex justify-center mb-8"
-          >
-            <div className="relative max-w-sm w-full">
-              <Image
-                src="/images/og-pushing.png"
-                alt="Blueprint vs Generic"
-                width={460}
-                height={260}
-                className="w-full h-auto drop-shadow-xl"
-                style={{ filter: 'drop-shadow(0 6px 24px rgba(240,125,43,0.3))' }}
-              />
-              {/* Labels under each character */}
-              <div className="absolute bottom-2 left-0 right-0 flex justify-between px-4 pointer-events-none">
-                <span className="bg-brand-orange/90 text-white font-bold text-[10px] tracking-widest uppercase px-2 py-1 rounded-full">BLUEPRINT</span>
-                <span className="bg-brand-gray-mid/80 text-white font-bold text-[10px] tracking-widest uppercase px-2 py-1 rounded-full">GENERIC</span>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="rounded-2xl overflow-hidden border border-white/8"
-          >
-            {/* header */}
-            <div className="grid grid-cols-[1fr_auto_auto] bg-[#1f1f1f] border-b border-white/8 px-6 py-3 gap-4">
-              <div className="text-brand-gray-light text-xs uppercase tracking-widest">Feature</div>
-              <div className="text-brand-orange text-xs uppercase tracking-widest text-center w-24">Blueprint</div>
-              <div className="text-brand-gray-light text-xs uppercase tracking-widest text-center w-24">Generic</div>
-            </div>
-            {comparisonRows.map((row, i) => (
-              <motion.div
-                key={row.feature}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className={`grid grid-cols-[1fr_auto_auto] px-6 py-4 gap-4 items-center border-b border-white/5 ${i % 2 === 0 ? 'bg-white/[0.02]' : ''}`}
-              >
-                <div>
-                  <div className="text-brand-cream text-sm font-medium">{row.feature}</div>
-                  <div className="text-brand-gray-light text-xs mt-0.5">{row.note}</div>
-                </div>
-                <div className="text-center w-24"><Check value={row.blueprint} /></div>
-                <div className="text-center w-24"><Check value={row.generic} /></div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Who it's for */}
-      <section className="py-20 px-5 sm:px-8 bg-brand-dark">
+      {/* ── Comparison table ── */}
+      <section className="py-20 px-5 sm:px-8 bg-brand-cream">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -357,29 +316,83 @@ export default function WhyBuy() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
+            <p className="text-brand-orange text-xs tracking-[0.3em] uppercase mb-3">The Honest Comparison</p>
+            <h2 className="font-display text-[clamp(38px,8vw,64px)] text-brand-dark leading-[0.9]">
+              BLUEPRINT <span className="text-stroke">vs</span> GENERIC
+            </h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="rounded-3xl overflow-hidden border-2 border-brand-dark bg-brand-card"
+          >
+            <div className="grid grid-cols-[1fr_auto_auto] bg-brand-dark px-5 sm:px-6 py-4 gap-3">
+              <div className="text-brand-gray-light text-xs uppercase tracking-widest">Feature</div>
+              <div className="text-brand-orange text-xs uppercase tracking-widest text-center w-20 sm:w-24 font-bold">Blueprint</div>
+              <div className="text-brand-gray-light text-xs uppercase tracking-widest text-center w-20 sm:w-24">Generic</div>
+            </div>
+            {comparisonRows.map((row, i) => (
+              <motion.div
+                key={row.feature}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className={`grid grid-cols-[1fr_auto_auto] px-5 sm:px-6 py-4 gap-3 items-center border-b border-brand-rule last:border-0 ${i % 2 === 0 ? 'bg-white/50' : ''}`}
+              >
+                <div>
+                  <div className="text-brand-dark text-sm font-semibold">{row.feature}</div>
+                  <div className="text-brand-gray-mid text-xs mt-0.5">{row.note}</div>
+                </div>
+                <div className="text-center w-20 sm:w-24"><Check value={row.blueprint} /></div>
+                <div className="text-center w-20 sm:w-24"><Check value={row.generic} /></div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Who it's for ── */}
+      <section className="py-20 px-5 sm:px-8 bg-brand-dark relative overflow-hidden">
+        <div className="blob absolute -top-20 left-10 w-[350px] h-[350px] bg-brand-orange/10 rounded-full blur-[100px] pointer-events-none" />
+        <div className="max-w-4xl mx-auto relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
             <p className="text-brand-orange text-xs tracking-[0.3em] uppercase mb-3">Fit Check</p>
-            <h2 className="font-display text-[clamp(34px,5vw,54px)] text-brand-cream leading-none">WHO IS THIS FOR?</h2>
+            <h2 className="font-display text-[clamp(40px,8vw,64px)] text-brand-cream leading-[0.9]">
+              WHO IS THIS <span className="text-gradient">FOR?</span>
+            </h2>
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
             {forWho.map((item, i) => (
               <motion.div
                 key={item.label}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.07 }}
-                className="flex items-center gap-3 bg-brand-deep rounded-xl px-5 py-4 border border-white/6"
+                transition={{ delay: i * 0.06, type: 'spring', stiffness: 120 }}
+                className={`flex items-center gap-3 rounded-2xl px-5 py-4 border-2 ${
+                  item.yes
+                    ? 'bg-brand-cream border-brand-dark'
+                    : 'bg-transparent border-brand-gray-mid/40 opacity-70'
+                }`}
               >
                 <span className="text-lg">{item.icon}</span>
-                <span className="text-brand-gray-light text-sm">{item.label}</span>
+                <span className={`text-sm font-medium ${item.yes ? 'text-brand-dark' : 'text-brand-gray-light line-through'}`}>{item.label}</span>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Objections */}
+      {/* ── Objections ── */}
       <section className="py-20 px-5 sm:px-8 bg-brand-cream">
         <div className="max-w-3xl mx-auto">
           <motion.div
@@ -389,8 +402,8 @@ export default function WhyBuy() {
             className="text-center mb-12"
           >
             <p className="text-brand-orange text-xs tracking-[0.3em] uppercase mb-3">Objections Addressed</p>
-            <h2 className="font-display text-[clamp(34px,5vw,54px)] text-brand-dark leading-none">
-              "BUT WHAT ABOUT..."
+            <h2 className="font-display text-[clamp(40px,8vw,64px)] text-brand-dark leading-[0.9]">
+              "BUT WHAT <span className="text-stroke">ABOUT..."</span>
             </h2>
           </motion.div>
 
@@ -398,14 +411,13 @@ export default function WhyBuy() {
             {objections.map((o, i) => (
               <motion.div
                 key={o.q}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, rotate: i % 2 === 0 ? -0.5 : 0.5 }}
+                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="bg-brand-card rounded-2xl p-7 border border-brand-rule hover:border-brand-orange/30 transition-colors group"
-                data-hover
+                transition={{ delay: i * 0.08, type: 'spring', stiffness: 90 }}
+                className="bg-brand-card rounded-2xl p-6 sm:p-7 border-2 border-brand-dark card-lift"
               >
-                <div className="font-bold text-brand-dark text-base mb-3 group-hover:text-brand-orange transition-colors">{o.q}</div>
+                <div className="font-display text-brand-dark text-xl sm:text-2xl tracking-wide mb-3">{o.q}</div>
                 <div className="text-brand-gray-mid text-sm leading-relaxed">{o.a}</div>
               </motion.div>
             ))}
@@ -413,41 +425,45 @@ export default function WhyBuy() {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="py-24 px-5 sm:px-8 bg-brand-deep text-center relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-orange/5 to-transparent" />
-        </div>
+      {/* ── Final CTA ── */}
+      <section className="py-20 sm:py-24 px-5 sm:px-8 bg-brand-dark text-center relative overflow-hidden">
+        <div className="blob absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-brand-orange/12 rounded-full blur-[120px] pointer-events-none" />
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="max-w-xl mx-auto relative z-10"
         >
-          <div className="relative w-36 h-44 mx-auto mb-6">
-            <Image src="/images/og-flexing.png" alt="Orange Guy" fill className="object-contain" style={{ filter: 'drop-shadow(0 8px 25px rgba(240,125,43,0.4))' }} />
+          <div className="relative w-36 h-48 mx-auto mb-6">
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              className="relative w-full h-full"
+            >
+              <Image src="/images/og-flexing.png" alt="Orange Guy" fill className="object-contain" style={{ filter: 'drop-shadow(0 8px 25px rgba(240,125,43,0.45))' }} />
+            </motion.div>
           </div>
-          <h2 className="font-display text-[clamp(38px,6vw,68px)] text-brand-cream leading-none mb-4">
-            STILL ON THE FENCE?
+          <h2 className="font-display text-[clamp(44px,9vw,76px)] text-brand-cream leading-[0.9] mb-4">
+            STILL ON <span className="text-gradient">THE FENCE?</span>
           </h2>
           <p className="text-brand-gray-light text-base mb-10 leading-relaxed">
             Stop searching for the perfect moment. Pick a path, follow the blueprint, and start building the physique you've been putting off.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/bodyweight-mastery" data-hover>
+            <Link href="/bodyweight-mastery">
               <motion.div
-                whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(240,125,43,0.5)' }}
-                whileTap={{ scale: 0.97 }}
-                className="bg-brand-orange text-white font-display text-xl px-8 py-4 rounded-2xl tracking-wider cursor-pointer"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
+                className="btn-shine bg-brand-orange text-white font-display text-xl px-8 py-4 rounded-2xl tracking-wider cursor-pointer orange-glow-sm"
               >
                 BODYWEIGHT MASTERY →
               </motion.div>
             </Link>
-            <Link href="/gym-domination" data-hover>
+            <Link href="/gym-domination">
               <motion.div
-                whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(255,179,71,0.4)' }}
-                whileTap={{ scale: 0.97 }}
-                className="border-2 border-[#FFB347]/50 text-[#FFB347] font-display text-xl px-8 py-4 rounded-2xl tracking-wider hover:border-[#FFB347] transition-colors cursor-pointer"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
+                className="border-2 border-[#FFB347] text-[#FFB347] font-display text-xl px-8 py-4 rounded-2xl tracking-wider hover:bg-[#FFB347] hover:text-brand-dark transition-colors cursor-pointer"
               >
                 GYM DOMINATION →
               </motion.div>

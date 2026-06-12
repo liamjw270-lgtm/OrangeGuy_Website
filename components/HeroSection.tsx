@@ -1,230 +1,215 @@
 'use client'
 
-import { useRef, useEffect } from 'react'
-import { motion, useMotionValue, useTransform } from 'framer-motion'
+import { useRef, useEffect, useState } from 'react'
+import { motion, useScroll, useTransform, useMotionValue, useSpring, useInView, animate } from 'framer-motion'
 import Image from 'next/image'
 
-function Particle({ delay, x, y, size }: { delay: number; x: string; y: string; size: number }) {
+/* Animated counter that ticks up when scrolled into view */
+function Counter({ to, suffix = '', label }: { to: number | string; suffix?: string; label: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-40px' })
+  const [val, setVal] = useState(0)
+  const isNumeric = typeof to === 'number'
+
+  useEffect(() => {
+    if (!inView || !isNumeric) return
+    const controls = animate(0, to as number, {
+      duration: 1.6,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => setVal(Math.round(v)),
+    })
+    return () => controls.stop()
+  }, [inView, to, isNumeric])
+
   return (
-    <motion.div
-      className="absolute rounded-full bg-brand-orange/20 pointer-events-none"
-      style={{ left: x, top: y, width: size, height: size }}
-      animate={{ y: [-20, 20, -20], x: [-10, 10, -10], opacity: [0.1, 0.4, 0.1] }}
-      transition={{ duration: 6 + delay, repeat: Infinity, ease: 'easeInOut', delay }}
-    />
+    <div ref={ref} className="text-center lg:text-left">
+      <div className="font-display text-4xl sm:text-5xl text-brand-orange leading-none">
+        {isNumeric ? val : to}
+        {suffix}
+      </div>
+      <div className="text-brand-gray-mid text-[10px] sm:text-xs tracking-[0.2em] uppercase mt-1">{label}</div>
+    </div>
   )
 }
 
-export default function HeroSection() {
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-  const containerRef = useRef<HTMLDivElement>(null)
+/* Word-by-word staggered headline reveal */
+function StaggerLine({ text, className, delay = 0, outline = false }: { text: string; className?: string; delay?: number; outline?: boolean }) {
+  return (
+    <span className={`inline-block overflow-hidden ${className ?? ''}`}>
+      <motion.span
+        initial={{ y: '110%' }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
+        className={`inline-block ${outline ? 'text-stroke' : ''}`}
+      >
+        {text}
+      </motion.span>
+    </span>
+  )
+}
 
-  const ogX = useTransform(mouseX, [-600, 600], [-14, 14])
-  const ogY = useTransform(mouseY, [-400, 400], [-8, 8])
-  const bgX = useTransform(mouseX, [-600, 600], [-6, 6])
-  const bgY = useTransform(mouseY, [-400, 400], [-4, 4])
+const TICKER_ITEMS = ['NO FLUFF', 'NO GIMMICKS', 'PROVEN BLUEPRINT', 'TWO PATHS', 'ONE GOAL', 'BUILT DIFFERENT']
+
+export default function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const imgY = useTransform(scrollYProgress, [0, 1], [0, 120])
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -60])
+  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+
+  /* subtle parallax on pointer (desktop) */
+  const mx = useMotionValue(0)
+  const my = useMotionValue(0)
+  const sx = useSpring(useTransform(mx, [-500, 500], [-12, 12]), { stiffness: 60, damping: 20 })
+  const sy = useSpring(useTransform(my, [-400, 400], [-8, 8]), { stiffness: 60, damping: 20 })
 
   useEffect(() => {
     const move = (e: MouseEvent) => {
-      const rect = containerRef.current?.getBoundingClientRect()
-      if (!rect) return
-      mouseX.set(e.clientX - rect.left - rect.width / 2)
-      mouseY.set(e.clientY - rect.top - rect.height / 2)
+      mx.set(e.clientX - window.innerWidth / 2)
+      my.set(e.clientY - window.innerHeight / 2)
     }
-    window.addEventListener('mousemove', move)
+    window.addEventListener('mousemove', move, { passive: true })
     return () => window.removeEventListener('mousemove', move)
-  }, [mouseX, mouseY])
-
-  const particles = [
-    { delay: 0, x: '8%', y: '22%', size: 55 },
-    { delay: 1.2, x: '84%', y: '14%', size: 38 },
-    { delay: 2.1, x: '76%', y: '68%', size: 70 },
-    { delay: 0.7, x: '14%', y: '72%', size: 45 },
-    { delay: 3, x: '50%', y: '6%', size: 28 },
-    { delay: 1.8, x: '91%', y: '44%', size: 42 },
-  ]
+  }, [mx, my])
 
   return (
-    <section
-      ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-brand-cream"
-    >
-      {/* Grid bg */}
-      <motion.div className="absolute inset-0 pointer-events-none" style={{ x: bgX, y: bgY }}>
-        <div
-          className="absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(240,125,43,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(240,125,43,0.8) 1px, transparent 1px)`,
-            backgroundSize: '60px 60px',
-          }}
-        />
-      </motion.div>
-
-      {particles.map((p, i) => <Particle key={i} {...p} />)}
-
-      {/* Central glow */}
+    <section ref={sectionRef} className="relative bg-brand-cream overflow-hidden">
+      {/* drifting blobs */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-brand-orange/7 blur-[130px]" />
+        <div className="blob absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-brand-orange/10 blur-[90px]" />
+        <div className="blob-slow blob absolute top-1/2 -left-32 w-[380px] h-[380px] rounded-full bg-brand-orange/8 blur-[100px]" />
       </div>
+      {/* grain */}
+      <div className="absolute inset-0 grain opacity-[0.04] pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 flex flex-col lg:flex-row items-center gap-10 pt-24 pb-16">
+      <motion.div style={{ opacity: fade }} className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-16 pb-0 flex flex-col lg:flex-row items-center gap-6 lg:gap-12">
 
-        {/* Left — copy */}
-        <div className="flex-1 text-center lg:text-left">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
+        {/* ── Copy ── */}
+        <motion.div style={{ y: textY }} className="flex-1 text-center lg:text-left w-full">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-brand-orange font-body text-sm tracking-[0.3em] uppercase mb-3"
+            transition={{ delay: 0.15 }}
+            className="inline-flex items-center gap-2 bg-brand-dark text-brand-cream text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase px-4 py-2 rounded-full mb-6"
           >
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" />
             The Official Training System
-          </motion.p>
+          </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35 }}
-            className="font-display text-[clamp(52px,10vw,110px)] leading-none text-brand-dark mb-2"
-          >
-            THE{' '}
-            <span className="text-gradient">AESTHETICS</span>
+          <h1 className="font-display leading-[0.85] mb-5 text-brand-dark" style={{ fontSize: 'clamp(64px, 15vw, 150px)' }}>
+            <StaggerLine text="THE" delay={0.25} />{' '}
+            <StaggerLine text="AESTHETICS" delay={0.35} className="text-gradient" />
             <br />
-            BLUEPRINT
-          </motion.h1>
+            <StaggerLine text="BLUEPRINT" delay={0.5} outline />
+          </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="font-display text-[clamp(20px,3.5vw,34px)] text-brand-gray-mid tracking-[0.2em] mb-6"
+            transition={{ delay: 0.7 }}
+            className="font-display text-[clamp(18px,4vw,30px)] text-brand-gray-mid tracking-[0.3em] mb-5"
           >
             BY ORANGE GUY
           </motion.p>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.65 }}
-            className="text-brand-gray-mid text-lg max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed"
+            transition={{ delay: 0.82 }}
+            className="text-brand-gray-mid text-base sm:text-lg max-w-md mx-auto lg:mx-0 mb-8 leading-relaxed"
           >
             Two proven paths. One goal — a physique that turns heads.
             Bodyweight or barbell. Either way, we have the blueprint.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+            transition={{ delay: 0.95 }}
+            className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-10"
           >
             <motion.a
               href="/#products"
-              data-hover
-              whileHover={{ scale: 1.06, boxShadow: '0 0 40px rgba(240,125,43,0.55)' }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-block bg-brand-orange text-white font-display text-2xl px-10 py-4 rounded-2xl tracking-wider cursor-pointer"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              className="btn-shine inline-block bg-brand-orange text-white font-display text-xl sm:text-2xl px-8 py-4 rounded-2xl tracking-widest cursor-pointer orange-glow-sm text-center"
             >
-              START YOUR TRANSFORMATION
+              START YOUR TRANSFORMATION →
             </motion.a>
             <motion.a
               href="/#slider"
-              data-hover
-              whileHover={{ scale: 1.04 }}
+              whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-block border-2 border-brand-orange/50 text-brand-orange font-display text-2xl px-10 py-4 rounded-2xl tracking-wider hover:border-brand-orange transition-colors cursor-pointer"
+              className="inline-block border-2 border-brand-dark text-brand-dark font-display text-xl sm:text-2xl px-8 py-4 rounded-2xl tracking-widest hover:bg-brand-dark hover:text-brand-cream transition-colors cursor-pointer text-center"
             >
               SEE RESULTS
             </motion.a>
           </motion.div>
 
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.1 }}
-            className="mt-12 flex gap-8 justify-center lg:justify-start"
-          >
-            {[['5+', 'Years Training'], ['2', 'Programs'], ['∞', 'Transformations']].map(([n, l]) => (
-              <div key={l} className="text-center lg:text-left">
-                <div className="font-display text-3xl text-brand-orange">{n}</div>
-                <div className="text-brand-gray-mid text-xs tracking-wide uppercase">{l}</div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
+          {/* Stats with live counters */}
+          <div className="flex gap-8 sm:gap-12 justify-center lg:justify-start">
+            <Counter to={5} suffix="+" label="Years Training" />
+            <Counter to={2} label="Programs" />
+            <Counter to="∞" label="Transformations" />
+          </div>
+        </motion.div>
 
-        {/* Right — Orange Guy image */}
-        <motion.div
-          className="flex-shrink-0 relative"
-          style={{ x: ogX, y: ogY }}
-        >
-          {/* Glow halo */}
+        {/* ── OG image ── */}
+        <motion.div style={{ y: imgY, x: sx }} className="flex-shrink-0 relative mt-2 lg:mt-0">
+          {/* glow halo */}
           <motion.div
-            animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.6, 0.3] }}
-            transition={{ duration: 4, repeat: Infinity }}
-            className="absolute inset-0 rounded-full bg-brand-orange/15 blur-[60px] pointer-events-none"
+            animate={{ scale: [1, 1.12, 1], opacity: [0.35, 0.6, 0.35] }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute inset-8 rounded-full bg-brand-orange/20 blur-[70px] pointer-events-none"
           />
+          {/* giant outline word behind */}
+          <div className="absolute inset-x-0 top-6 flex justify-center pointer-events-none select-none" aria-hidden>
+            <span className="font-display text-stroke-orange opacity-30 leading-none" style={{ fontSize: 'clamp(80px,18vw,160px)' }}>OG</span>
+          </div>
 
-          {/* Character image with float animation */}
           <motion.div
-            animate={{ y: [0, -14, 0] }}
-            transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="relative"
+            initial={{ opacity: 0, scale: 0.92, y: 30 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Bottom fade so image blends into dark bg */}
-            <div className="relative">
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ y: sy }}
+              className="relative"
+            >
               <Image
                 src="/images/og-flexing.png"
                 alt="Orange Guy"
-                width={480}
-                height={730}
+                width={440}
+                height={670}
                 priority
-                className="drop-shadow-2xl"
-                style={{ filter: 'drop-shadow(0 20px 60px rgba(240,125,43,0.4))' }}
+                className="w-[280px] sm:w-[360px] lg:w-[440px] h-auto"
+                style={{ filter: 'drop-shadow(0 24px 60px rgba(240,125,43,0.4))' }}
               />
-              {/* gradient fade at bottom for seamless blend */}
-              <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-brand-cream to-transparent pointer-events-none" />
-            </div>
+              <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-brand-cream to-transparent pointer-events-none" />
+            </motion.div>
           </motion.div>
-
-          {/* Floating badge — Choose Your Path */}
-          <motion.div
-            animate={{ y: [-6, 6, -6] }}
-            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-            className="hidden lg:block absolute -right-8 top-1/4 bg-brand-dark border border-brand-orange/30 rounded-xl px-3 py-2 shadow-xl"
-          >
-            <div className="text-brand-orange font-display text-lg leading-none">CHOOSE</div>
-            <div className="text-brand-cream text-xs">YOUR PATH</div>
-          </motion.div>
-
-          <motion.div
-            animate={{ y: [6, -6, 6] }}
-            transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-            className="hidden lg:block absolute -left-10 bottom-1/3 bg-brand-dark border border-brand-orange/30 rounded-xl px-3 py-2 shadow-xl"
-          >
-            <div className="text-brand-orange font-display text-lg leading-none">100%</div>
-            <div className="text-brand-cream text-xs">Proven</div>
-          </motion.div>
-        </motion.div>
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="text-brand-gray-mid text-xs tracking-widest uppercase">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-5 h-8 border-2 border-brand-orange/40 rounded-full flex justify-center pt-1.5"
-        >
-          <div className="w-1 h-2 bg-brand-orange rounded-full" />
         </motion.div>
       </motion.div>
+
+      {/* ── Marquee ticker ── */}
+      <div className="relative z-10 bg-brand-dark py-3.5 sm:py-4 -rotate-1 scale-[1.02] mt-2">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex items-center flex-shrink-0" aria-hidden={copy === 1}>
+              {TICKER_ITEMS.concat(TICKER_ITEMS).map((item, i) => (
+                <span key={`${copy}-${i}`} className="flex items-center">
+                  <span className={`font-display text-xl sm:text-2xl tracking-[0.2em] px-5 ${i % 2 === 0 ? 'text-brand-cream' : 'text-brand-orange'}`}>
+                    {item}
+                  </span>
+                  <span className="text-brand-orange text-lg">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }
