@@ -6,7 +6,6 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Image from 'next/image'
 import Link from 'next/link'
-import ShopifyBuyButton from '@/components/ShopifyBuyButton'
 
 const GOLD = '#FFB347'
 
@@ -403,17 +402,27 @@ export default function GymDomination() {
           <p className="text-brand-gray-light text-base mb-8 max-w-sm mx-auto">
             The gym is your arena. Let's build a physique that commands respect.
           </p>
-          <div className="flex justify-center mb-6">
-            <ShopifyBuyButton
-              productId="9097346515096"
-              componentId="product-component-1777368310642"
-              buttonText="Add to cart"
-            />
+          <div className="flex flex-col items-center gap-3 mb-6">
+            <motion.a
+              href="https://payhip.com/buy?link=vMrx0"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              className="btn-shine block text-white font-display text-[26px] sm:text-[30px] tracking-widest px-10 py-4 rounded-xl"
+              style={{ background: 'linear-gradient(135deg, #FFB347, #F07D2B)', boxShadow: '0 0 28px rgba(255,179,71,0.4)' }}
+            >
+              GET GYM DOMINATION →
+            </motion.a>
+            <p className="text-brand-gray-light text-xs">
+              Includes <span className="text-brand-cream font-semibold">The Training Toolkit</span> — 4 free printable bonuses.
+            </p>
           </div>
-          <div className="mt-2">
+          <div className="mt-2 flex flex-col items-center gap-2">
             <Link href="/bodyweight-mastery" className="text-brand-gray-light hover:text-brand-orange text-sm transition-colors">
               No gym access? → See Bodyweight Mastery
             </Link>
+            <a href="https://payhip.com/buy?link=gyOrF" className="text-brand-orange hover:text-orange-400 text-sm font-semibold transition-colors">
+              ⭐ Get both guides + all bonuses — $29.99 →
+            </a>
           </div>
         </motion.div>
       </section>

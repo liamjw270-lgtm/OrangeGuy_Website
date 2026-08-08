@@ -6,7 +6,6 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Image from 'next/image'
 import Link from 'next/link'
-import ShopifyBuyButton from '@/components/ShopifyBuyButton'
 
 const included = [
   {
@@ -383,17 +382,26 @@ export default function BodyweightMastery() {
           <p className="text-brand-gray-light text-base mb-8 max-w-sm mx-auto">
             Your body is your gym. Time to build something worth showing off.
           </p>
-          <div className="flex justify-center mb-6">
-            <ShopifyBuyButton
-              productId="9097348448408"
-              componentId="product-component-1777367762859"
-              buttonText="Add to cart"
-            />
+          <div className="flex flex-col items-center gap-3 mb-6">
+            <motion.a
+              href="https://payhip.com/buy?link=jpdCZ"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              className="btn-shine block bg-brand-orange text-white font-display text-[26px] sm:text-[30px] tracking-widest px-10 py-4 rounded-xl orange-glow"
+            >
+              GET BODYWEIGHT MASTERY →
+            </motion.a>
+            <p className="text-brand-gray-light text-xs">
+              Includes <span className="text-brand-cream font-semibold">The Training Toolkit</span> — 4 free printable bonuses.
+            </p>
           </div>
-          <div className="mt-2">
+          <div className="mt-2 flex flex-col items-center gap-2">
             <Link href="/gym-domination" className="text-brand-gray-light hover:text-brand-orange text-sm transition-colors">
               Looking for gym training? → See Gym Domination
             </Link>
+            <a href="https://payhip.com/buy?link=gyOrF" className="text-brand-orange hover:text-orange-400 text-sm font-semibold transition-colors">
+              ⭐ Get both guides + all bonuses — $29.99 →
+            </a>
           </div>
         </motion.div>
       </section>

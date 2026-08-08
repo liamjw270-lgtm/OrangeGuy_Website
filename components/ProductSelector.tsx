@@ -11,6 +11,7 @@ interface ProductCardProps {
   tagline: string
   features: string[]
   href: string
+  buyHref: string
   imageSrc: string
   imageAlt: string
   accent: string
@@ -18,7 +19,7 @@ interface ProductCardProps {
   delay?: number
 }
 
-function ProductCard({ title, subtitle, tagline, features, href, imageSrc, imageAlt, accent, num, delay = 0 }: ProductCardProps) {
+function ProductCard({ title, subtitle, tagline, features, href, buyHref, imageSrc, imageAlt, accent, num, delay = 0 }: ProductCardProps) {
   const cardRef = useRef<HTMLDivElement>(null)
   const [hovered, setHovered] = useState(false)
 
@@ -132,7 +133,7 @@ function ProductCard({ title, subtitle, tagline, features, href, imageSrc, image
           </ul>
 
           {/* CTA */}
-          <Link href={href}>
+          <a href={buyHref}>
             <motion.div
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
@@ -142,9 +143,12 @@ function ProductCard({ title, subtitle, tagline, features, href, imageSrc, image
                 color: '#fff',
               }}
             >
-              CHOOSE THIS PATH →
+              BUY NOW →
             </motion.div>
-          </Link>
+          </a>
+          <p className="text-center text-[11px] text-brand-gray-mid mt-2.5 leading-snug">
+            Includes <span className="text-brand-dark font-semibold">The Training Toolkit</span> — 4 free printable bonuses.
+          </p>
         </div>
       </motion.div>
     </motion.div>
@@ -185,6 +189,7 @@ export default function ProductSelector() {
             imageAlt="Orange Guy doing push-ups"
             accent="#F07D2B"
             href="/bodyweight-mastery"
+            buyHref="https://payhip.com/buy?link=jpdCZ"
             delay={0}
             features={[
               'PPL, Upper/Lower & Full Body splits',
@@ -220,6 +225,7 @@ export default function ProductSelector() {
             imageAlt="Orange Guy bench pressing"
             accent="#FFB347"
             href="/gym-domination"
+            buyHref="https://payhip.com/buy?link=vMrx0"
             delay={0.15}
             features={[
               'PPL, Upper/Lower & Full Body splits',
@@ -232,12 +238,113 @@ export default function ProductSelector() {
           />
         </div>
 
+        {/* ── BUNDLE — Best Value ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2, type: 'spring', stiffness: 70 }}
+          className="mt-10 relative"
+        >
+          {/* best value badge */}
+          <div className="flex justify-center mb-3">
+            <span className="bg-brand-orange text-white font-display text-sm tracking-[0.2em] uppercase px-5 py-1.5 rounded-full orange-glow-sm">
+              ⭐ Best Value
+            </span>
+          </div>
+
+          <div className="relative rounded-3xl overflow-hidden border-2 border-brand-orange bg-brand-dark">
+            {/* animated top bar */}
+            <div className="h-1.5 w-full bg-gradient-to-r from-brand-orange via-[#FFB347] to-brand-orange" />
+            <div className="absolute inset-0 grain opacity-[0.04] pointer-events-none" />
+
+            <div className="relative z-10 p-7 sm:p-10 flex flex-col sm:flex-row items-center gap-8">
+              {/* left copy */}
+              <div className="flex-1 text-center sm:text-left">
+                <div className="inline-block bg-brand-orange/20 text-brand-orange text-[10px] font-bold tracking-[0.3em] uppercase px-3 py-1 rounded-full border border-brand-orange/40 mb-4">
+                  Complete Bundle
+                </div>
+                <h3 className="font-display text-[clamp(32px,7vw,56px)] text-brand-cream leading-[0.9] mb-2">
+                  BOTH GUIDES +<br />ALL BONUSES
+                </h3>
+                <p className="text-brand-gray-light text-sm sm:text-base leading-relaxed mb-5 max-w-md">
+                  Get Bodyweight Mastery <span className="text-brand-orange font-semibold">+</span> Gym Domination
+                  together with every bonus in The Training Toolkit.
+                  Save vs buying separately.
+                </p>
+                <div className="flex flex-wrap gap-2 justify-center sm:justify-start mb-6">
+                  {['Bodyweight Mastery', 'Gym Domination', 'Training Toolkit', 'All 4 Bonuses'].map(tag => (
+                    <span key={tag} className="text-[11px] bg-brand-orange/15 text-brand-orange border border-brand-orange/30 px-2.5 py-1 rounded-full">✓ {tag}</span>
+                  ))}
+                </div>
+              </div>
+
+              {/* right price + CTA */}
+              <div className="flex-shrink-0 text-center w-full sm:w-56">
+                <div className="font-display text-[clamp(48px,10vw,72px)] text-brand-orange leading-none mb-1">$29.99</div>
+                <p className="text-brand-gray-light text-xs mb-5">Both guides + all bonuses</p>
+                <motion.a
+                  href="https://payhip.com/buy?link=gyOrF"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="btn-shine block w-full bg-brand-orange text-white font-display text-xl tracking-widest py-4 rounded-xl orange-glow-sm"
+                >
+                  GET THE BUNDLE →
+                </motion.a>
+                <p className="text-brand-gray-light text-[11px] mt-2.5 leading-snug">
+                  Includes <span className="text-brand-cream font-semibold">The Training Toolkit</span> — 4 free printable bonuses.
+                </p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* ── WHAT'S INCLUDED — Training Toolkit bonuses ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.15 }}
+          className="mt-14"
+        >
+          <div className="text-center mb-8">
+            <p className="text-brand-orange text-xs tracking-[0.3em] uppercase mb-2">Included free with every purchase</p>
+            <h3 className="font-display text-[clamp(36px,7vw,64px)] text-brand-dark leading-[0.9]">
+              THE TRAINING <span className="text-stroke">TOOLKIT</span>
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { icon: '📋', title: 'Weekly Training Log', desc: 'Track every session, no guesswork' },
+              { icon: '📈', title: 'Progressive Overload Tracker', desc: 'The #1 driver of gains, week by week' },
+              { icon: '🥗', title: 'Macro & Calorie Quick-Start', desc: 'A simple, no-nonsense nutrition starting point' },
+              { icon: '🔥', title: 'Warm-Up & Mobility Routine', desc: 'The 5-minute routine before every session' },
+            ].map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="flex items-start gap-4 bg-brand-card border-2 border-brand-dark rounded-2xl p-5 card-lift"
+              >
+                <span className="text-3xl flex-shrink-0">{item.icon}</span>
+                <div>
+                  <div className="font-display text-brand-dark text-xl tracking-wide leading-tight mb-1">{item.title}</div>
+                  <div className="text-brand-gray-mid text-sm leading-snug">{item.desc}</div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.4 }}
-          className="mt-12 text-center"
+          className="mt-10 text-center"
         >
           <p className="text-brand-gray-mid text-sm">
             Not sure which to choose?{' '}
